@@ -827,6 +827,9 @@ const I18N = {
     // JS-generated
     pick_hot_ttl:"今盛り上がってる", pick_hot_sub:"ライブ配信中",
     pick_new_ttl:"おすすめ新人", pick_new_sub:"デビューしたて",
+    pick_mobile_ttl:"スマホ縦型で配信中", pick_mobile_sub:"タテ画面・スマホ最適",
+    pick_pop_ttl:"みんなのお気に入り上位", pick_pop_sub:"人気の殿堂",
+    pick_toy_ttl:"遠隔バイブ", pick_toy_sub:"チップで反応してくれる",
     body_thin:"細身", body_average:"標準", body_athletic:"アスリート", body_curvy:"グラマー", body_large:"ぽっちゃり",
     cat_body:"体型", cat_specifics:"特徴", cat_style:"配信スタイル", cat_state:"状態",
     spec_bigtits:"巨乳", spec_bigass:"美尻", spec_smalltits:"スレンダー", spec_tattoos:"タトゥー", spec_piercing:"ピアス", spec_shaven:"パイパン",
@@ -901,6 +904,9 @@ const I18N = {
     foot_note:"This site participates in the Stripchat affiliate program.<br>This service is intended for adults 18+. Minors are not permitted to access it.",
     pick_hot_ttl:"Buzzing Now", pick_hot_sub:"Live now",
     pick_new_ttl:"New Faces", pick_new_sub:"Just debuted",
+    pick_mobile_ttl:"Live in Vertical", pick_mobile_sub:"Mobile-optimized",
+    pick_pop_ttl:"Most Loved", pick_pop_sub:"Hall of fame",
+    pick_toy_ttl:"Remote Vibe", pick_toy_sub:"Reacts to your tips",
     body_thin:"Slim", body_average:"Average", body_athletic:"Athletic", body_curvy:"Curvy", body_large:"Plus-size",
     cat_body:"Body", cat_specifics:"Features", cat_style:"Stream style", cat_state:"Status",
     spec_bigtits:"Big tits", spec_bigass:"Big ass", spec_smalltits:"Slender", spec_tattoos:"Tattoos", spec_piercing:"Piercing", spec_shaven:"Shaven",
@@ -1026,6 +1032,9 @@ const GAS_URL = "";
 const PICK_BLOCKS = [
   {key:"hot",    ic:"🔥", ttlKey:"pick_hot_ttl", subKey:"pick_hot_sub", params:"tag=girls/japanese&strict=1&mlBoost=1"},
   {key:"newbie", ic:"🔰", ttlKey:"pick_new_ttl", subKey:"pick_new_sub", params:"tag=girls/japanese&strict=1&isNew=1", onlyNew:true, fetchLimit:200},
+  {key:"mobile", ic:"📱", ttlKey:"pick_mobile_ttl", subKey:"pick_mobile_sub", params:"tag=girls/japanese&strict=1&broadcastMobile=1", fetchLimit:100},
+  {key:"popular",ic:"👑", ttlKey:"pick_pop_ttl", subKey:"pick_pop_sub", params:"tag=girls/japanese&strict=1", fetchLimit:200, sortBy:"favorited"},
+  {key:"toy",    ic:"💫", ttlKey:"pick_toy_ttl", subKey:"pick_toy_sub", params:"tag=girls/japanese&strict=1&filterInteractiveToy=lovense", fetchLimit:200},
 ];
 const PICK_LIMIT = 60;       // 各枠の取得人数（女性のみに絞ると減るため多めに取得）
 const JP_FILTER = ""; // 日本語絞り込みは各枠のタグ girls/japanese が担うため共通フィルタは不要
@@ -1054,6 +1063,7 @@ function normModel(m){
     gender: m.gender || "",
     country: (m.modelsCountry || "").toLowerCase(),
     languages: Array.isArray(m.languages) ? m.languages.map(x=>String(x).toLowerCase()) : [],
+    favorited: m.favoritedCount || 0,
     thumb: m.widgetPreviewUrl || m.snapshotUrl || m.popularSnapshotUrl || ""
   };
 }
@@ -1374,6 +1384,8 @@ async function loadPicks(){
       }
       // 新人枠は、念のためコード側でも新人のみに限定
       if(b.onlyNew) models = models.filter(c=>c.isNew);
+      // カスタムソート（お気に入り上位など）
+      if(b.sortBy==="favorited") models.sort((a,b)=>b.favorited-a.favorited);
       // 表示枚数を整える
       models = models.slice(0, 30);
     }
