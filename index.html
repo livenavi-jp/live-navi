@@ -24,7 +24,7 @@
 <meta name="description" content="Stripchatで活躍する日本人キャストをリアルタイム表示。人気ランキング・新人情報・料金ガイドで、あなたの推しがすぐ見つかる。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Poppins:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0a0610;
@@ -222,6 +222,26 @@ nav{
   border-radius:8px;
 }
 .hero p{font-size:16px;color:var(--ink-dim);max-width:560px;margin:0 auto 32px}
+
+/* ===== hero logo (LIVE Navi) ===== */
+.hero-logo{font-family:"Poppins",sans-serif;font-weight:800;font-size:clamp(46px,10vw,84px);letter-spacing:-.01em;line-height:1;display:inline-flex;align-items:center;margin-bottom:16px;
+  background:linear-gradient(100deg,#ff7eb3 0%,#ff3d7f 30%,#9d6bff 70%,#7ea8ff 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 6px 26px rgba(255,61,127,.35))}
+.hero-logo .live{position:relative;display:inline-block}
+.hero-logo .live::after{content:"LIVE";position:absolute;inset:0;-webkit-text-fill-color:#fff;color:#fff;
+  text-shadow:0 0 10px rgba(255,61,127,.95),0 0 26px rgba(255,61,127,.75),0 0 52px rgba(255,61,127,.5);
+  animation:liveGlow 3.4s ease-in-out infinite;pointer-events:none}
+.hero-logo .sp{-webkit-text-fill-color:transparent;display:inline-block;width:.22em}
+.hero-logo .n{font-weight:600}
+.hero-logo .livedot{-webkit-text-fill-color:initial;width:.16em;height:.16em;border-radius:50%;background:var(--live);display:inline-block;margin-left:.22em;box-shadow:0 0 10px var(--live),0 0 22px var(--live);animation:liveDot 1.6s infinite}
+@keyframes liveGlow{0%,100%{opacity:.5}50%{opacity:.92}}
+@keyframes liveDot{50%{opacity:.4}}
+.hero-sub{font-family:var(--serif);font-weight:800;font-size:clamp(22px,4.5vw,34px);line-height:1.4;color:var(--ink);margin-bottom:20px!important;max-width:none!important;text-shadow:0 0 18px rgba(244,236,255,.2)}
+.hero-sub em{font-style:normal;color:var(--pink2);text-shadow:var(--glow-pink)}
+/* 日本語版（明るい背景）ではLIVEの白発光を濃いピンク発光に */
+html.lang-ja .hero-logo .live::after{-webkit-text-fill-color:#ff3d7f;color:#ff3d7f;text-shadow:0 0 12px rgba(255,61,127,.6),0 0 26px rgba(255,61,127,.35)}
+html.lang-ja .hero-sub{text-shadow:none}
 .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .btn-main{
   background:linear-gradient(90deg,var(--pink),#ff5c95);
@@ -459,6 +479,11 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:36px 0 60px;font
 @keyframes sh{to{background-position:-200% 0}}
 .newbie-mark{position:absolute;top:8px;left:8px;font-size:18px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
 .vbadge{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;display:flex;align-items:center;gap:4px;box-shadow:0 0 10px rgba(46,230,166,.4)}
+.fav-heart{position:absolute;top:6px;right:6px;width:32px;height:32px;border:none;border-radius:50%;background:rgba(0,0,0,.42);color:#fff;font-size:17px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.18s;backdrop-filter:blur(4px);z-index:3}
+.fav-heart:hover{background:rgba(0,0,0,.6);transform:scale(1.12)}
+.fav-heart.on{color:#ff4d7f;text-shadow:0 0 10px rgba(255,77,127,.9)}
+.fav-heart.on:hover{color:#ff6b96}
+.fav-sec .pick-bar .pick-ttl{background:linear-gradient(90deg,#ff6fa5,#ff4d7f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .vbadge .dot{width:6px;height:6px;border-radius:99px;background:var(--live);animation:blink 1.4s infinite;box-shadow:var(--glow-live)}
 .pick-body{padding:11px 12px 13px}
 .pick-name{font-weight:700;font-size:14px;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -530,7 +555,10 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:36px 0 60px;font
 <header class="hero">
   <div class="wrap">
     <span class="eyebrow" data-i18n="hero_eyebrow">JAPANESE CAST · CURATED GUIDE</span>
-    <h1 class="reveal" data-i18n-html="hero_h1">今すぐ会える<em>推し</em>が、<br>あなたに応えてくれる。</h1>
+    <div class="hero-logo reveal">
+      <span class="live">LIVE</span><span class="sp"></span><span class="n">Navi</span><span class="livedot"></span>
+    </div>
+    <p class="hero-sub reveal" data-i18n-html="hero_h1">今すぐ会える<em>推し</em>が、あなたに応えてくれる。</p>
     <p class="reveal" data-i18n-html="hero_p">Stripchatで活躍する日本人キャストを厳選紹介。<br>言葉が通じる安心感で、今すぐ無料で会いに行こう。</p>
     <div class="hero-btns reveal">
       <a class="btn-main" href="#" data-aff data-i18n="hero_btn_main">▶ 無料で今すぐ見る</a>
@@ -546,6 +574,18 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:36px 0 60px;font
     </div>
   </div>
 </header>
+
+<!-- FAVORITES -->
+<section class="sec fav-sec" id="favorites" style="display:none">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Your Favorites</div>
+      <h2 data-i18n-html="fav_h2">あなたの<em>お気に入り</em></h2>
+      <p data-i18n="fav_p">お気に入り登録した日本人キャストのうち、いま配信中の子を表示しています。</p>
+    </div>
+    <div id="favList"></div>
+  </div>
+</section>
 
 <!-- AUTO PICKS BY TAG -->
 <section class="sec" id="newfaces">
@@ -786,6 +826,8 @@ const I18N = {
     picks_h2:"<em>注目</em>のキャスト", picks_p:"いま配信中の日本人キャストを、盛り上がり・新人・タグ別に自動ピックアップ。リアルタイムで顔ぶれが変わります。各キャストの投稿（フィード）にも飛べます。",
     goal_h2:"彼女の<em>ヒーロー</em>になろう", goal_p:"いま目標（ゴール）に向かって応援を募っている日本人キャストたち。あなたのトークンが、彼女の目標達成を後押しします。",
     goal_bar:"🎯 目標に挑戦中", goal_empty:"いま目標を設定して配信中の日本人キャストが見つかりませんでした。時間をおいて再チェックしてください。", goal_cheer:"応援する",
+    fav_h2:"あなたの<em>お気に入り</em>", fav_p:"お気に入り登録した日本人キャストのうち、いま配信中の子を表示しています。",
+    fav_bar:"💖 お気に入り・配信中", fav_offline:"お気に入りのキャストは、いま配信していません。配信が始まると、ここに表示されます。",
     coin_h2:"トークン（コイン）の<em>仕組み</em>", coin_p:"Stripchatは「使った分だけ」の前払い式。月額や登録料はかからず、必要なときにトークンを買って使います。",
     coin_p1:"<b>トークン＝サイト内通貨</b><br>チップ、プライベートショー、限定コンテンツなどに使います。まとめて買うほど1枚あたりが割安になる仕組みです。",
     coin_p2:"<b>時期によってお得なキャンペーン</b><br>新規登録者向けのボーナスや割引などが随時行われています。内容は時期によって変わります。",
@@ -808,6 +850,9 @@ const I18N = {
     // JS-generated
     pick_hot_ttl:"今盛り上がってる", pick_hot_sub:"ライブ配信中",
     pick_new_ttl:"おすすめ新人", pick_new_sub:"デビューしたて",
+    pick_mobile_ttl:"スマホ縦型で配信中", pick_mobile_sub:"タテ画面・スマホ最適",
+    pick_pop_ttl:"みんなのお気に入り上位", pick_pop_sub:"人気の殿堂",
+    pick_toy_ttl:"遠隔バイブ", pick_toy_sub:"チップで反応してくれる",
     body_thin:"細身", body_average:"標準", body_athletic:"アスリート", body_curvy:"グラマー", body_large:"ぽっちゃり",
     cat_body:"体型", cat_specifics:"特徴", cat_style:"配信スタイル", cat_state:"状態",
     spec_bigtits:"巨乳", spec_bigass:"美尻", spec_smalltits:"スレンダー", spec_tattoos:"タトゥー", spec_piercing:"ピアス", spec_shaven:"パイパン",
@@ -859,6 +904,8 @@ const I18N = {
     picks_h2:"<em>Featured</em> Cast", picks_p:"Japanese cam girls live right now, auto-curated by buzz and newcomers. The lineup changes in real time. You can also jump to each cast's feed.",
     goal_h2:"Be Her <em>Hero</em>", goal_p:"Japanese cam girls rallying support toward a goal right now. Your tokens help push her over the line.",
     goal_bar:"🎯 Chasing a goal", goal_empty:"No Japanese cam girls with an active goal are live right now. Please check back a little later.", goal_cheer:"Cheer her on",
+    fav_h2:"Your <em>Favorites</em>", fav_p:"Showing your favorited Japanese cam girls who are live right now.",
+    fav_bar:"💖 Favorites · live now", fav_offline:"None of your favorites are live right now. They'll appear here once they start streaming.",
     coin_h2:"How <em>Tokens</em> Work", coin_p:"Stripchat is prepaid — you pay only for what you use. No monthly fee, no signup fee. Just buy tokens when you need them.",
     coin_p1:"<b>Tokens = on-site currency</b><br>Used for tips, private shows, exclusive content and more. The more you buy at once, the cheaper each token gets.",
     coin_p2:"<b>Seasonal promotions</b><br>Bonuses and discounts for new members run from time to time. Offers change by season.",
@@ -880,6 +927,9 @@ const I18N = {
     foot_note:"This site participates in the Stripchat affiliate program.<br>This service is intended for adults 18+. Minors are not permitted to access it.",
     pick_hot_ttl:"Buzzing Now", pick_hot_sub:"Live now",
     pick_new_ttl:"New Faces", pick_new_sub:"Just debuted",
+    pick_mobile_ttl:"Live in Vertical", pick_mobile_sub:"Mobile-optimized",
+    pick_pop_ttl:"Most Loved", pick_pop_sub:"Hall of fame",
+    pick_toy_ttl:"Remote Vibe", pick_toy_sub:"Reacts to your tips",
     body_thin:"Slim", body_average:"Average", body_athletic:"Athletic", body_curvy:"Curvy", body_large:"Plus-size",
     cat_body:"Body", cat_specifics:"Features", cat_style:"Stream style", cat_state:"Status",
     spec_bigtits:"Big tits", spec_bigass:"Big ass", spec_smalltits:"Slender", spec_tattoos:"Tattoos", spec_piercing:"Piercing", spec_shaven:"Shaven",
@@ -942,6 +992,7 @@ function setLang(l, persist){
   if(typeof loadLive==="function") loadLive();
   if(typeof loadPicks==="function") loadPicks();
   if(typeof loadGoals==="function") loadGoals();
+  if(typeof loadFavorites==="function") loadFavorites();
   if(typeof runFilter==="function") runFilter();
   if(typeof updateLottoClock==="function") updateLottoClock();
 }
@@ -995,8 +1046,8 @@ function setLang(l, persist){
    設定：ここだけ書き換えれば運用できます
    ========================================================= */
 const AFF_ID = "c6a9a4aa77953f455701b02a26df205d1b921d37e3c480978624df61f3430600"; // あなたのStripCash紹介ID
-const AFF_BASE = "https://go.mavrtracktor.com";
-const API_BASE = "https://go.mavrtracktor.com/api/models"; // 公式モデル取得API
+const AFF_BASE = "https://go.whitetrafsa.com";
+const API_BASE = "https://go.whitetrafsa.com/api/models"; // 公式モデル取得API
 // GAS中継のURL（CORSで直接APIを呼べない場合に使用。空ならAPI直叩きを試行）
 const GAS_URL = "";
 
@@ -1004,6 +1055,9 @@ const GAS_URL = "";
 const PICK_BLOCKS = [
   {key:"hot",    ic:"🔥", ttlKey:"pick_hot_ttl", subKey:"pick_hot_sub", params:"tag=girls/japanese&strict=1&mlBoost=1"},
   {key:"newbie", ic:"🔰", ttlKey:"pick_new_ttl", subKey:"pick_new_sub", params:"tag=girls/japanese&strict=1&isNew=1", onlyNew:true, fetchLimit:200},
+  {key:"mobile", ic:"📱", ttlKey:"pick_mobile_ttl", subKey:"pick_mobile_sub", params:"tag=girls/japanese&strict=1&broadcastMobile=1", fetchLimit:100},
+  {key:"popular",ic:"👑", ttlKey:"pick_pop_ttl", subKey:"pick_pop_sub", params:"tag=girls/japanese&strict=1", fetchLimit:200, sortBy:"favorited"},
+  {key:"toy",    ic:"💫", ttlKey:"pick_toy_ttl", subKey:"pick_toy_sub", params:"tag=girls/japanese&strict=1&filterInteractiveToy=lovense", fetchLimit:200},
 ];
 const PICK_LIMIT = 60;       // 各枠の取得人数（女性のみに絞ると減るため多めに取得）
 const JP_FILTER = ""; // 日本語絞り込みは各枠のタグ girls/japanese が担うため共通フィルタは不要
@@ -1032,6 +1086,7 @@ function normModel(m){
     gender: m.gender || "",
     country: (m.modelsCountry || "").toLowerCase(),
     languages: Array.isArray(m.languages) ? m.languages.map(x=>String(x).toLowerCase()) : [],
+    favorited: m.favoritedCount || 0,
     thumb: m.widgetPreviewUrl || m.snapshotUrl || m.popularSnapshotUrl || ""
   };
 }
@@ -1286,6 +1341,7 @@ function pickCardHtml(c, ic){
     <div class="pick-thumb" ${thumbStyle}>
       ${c.thumb?"":'<span class="ph">'+ic+'</span>'}
       ${c.isNew?'<span class="newbie-mark">🔰</span>':''}
+      <button class="fav-heart${isFav(c.username)?' on':''}" data-fav="${encodeURIComponent(c.username)}" aria-label="favorite">${isFav(c.username)?'♥':'♡'}</button>
       ${c.online?`<span class="vbadge"><span class="dot"></span>${(c.viewers||0).toLocaleString()}</span>`:''}
     </div>
     <div class="pick-body">
@@ -1351,6 +1407,8 @@ async function loadPicks(){
       }
       // 新人枠は、念のためコード側でも新人のみに限定
       if(b.onlyNew) models = models.filter(c=>c.isNew);
+      // カスタムソート（お気に入り上位など）
+      if(b.sortBy==="favorited") models.sort((a,b)=>b.favorited-a.favorited);
       // 表示枚数を整える
       models = models.slice(0, 30);
     }
@@ -1408,6 +1466,7 @@ function goalCardHtml(c){
     <div class="pick-thumb" ${thumbStyle}>
       ${c.thumb?"":'<span class="ph">🎯</span>'}
       <span class="goal-tag">🎯 GOAL</span>
+      <button class="fav-heart${isFav(c.username)?' on':''}" data-fav="${encodeURIComponent(c.username)}" aria-label="favorite">${isFav(c.username)?'♥':'♡'}</button>
       ${c.online?`<span class="vbadge"><span class="dot"></span>${(c.viewers||0).toLocaleString()}</span>`:''}
     </div>
     <div class="pick-body">
@@ -1417,10 +1476,81 @@ function goalCardHtml(c){
     </div>`;
 }
 
+// ===== お気に入り機能（ブラウザ保存・配信中の子だけ表示）=====
+const FAV_KEY = "livenavi_favs";
+function getFavs(){
+  try{ const v=localStorage.getItem(FAV_KEY); return v?JSON.parse(v):[]; }catch(e){ return []; }
+}
+function saveFavs(arr){
+  try{ localStorage.setItem(FAV_KEY, JSON.stringify(arr)); }catch(e){}
+}
+function isFav(username){
+  if(!username) return false;
+  return getFavs().indexOf(username)>=0;
+}
+function toggleFav(username){
+  if(!username) return;
+  let f=getFavs();
+  const i=f.indexOf(username);
+  if(i>=0) f.splice(i,1); else f.push(username);
+  saveFavs(f);
+  return i<0; // trueなら今追加された
+}
+
+// ハートボタンのクリック（イベント委譲：カードが再描画されても効く）
+document.addEventListener("click", function(ev){
+  const btn = ev.target.closest && ev.target.closest(".fav-heart");
+  if(!btn) return;
+  ev.preventDefault(); ev.stopPropagation();
+  const username = decodeURIComponent(btn.getAttribute("data-fav")||"");
+  const nowFav = toggleFav(username);
+  // このusernameのすべてのハートを更新
+  document.querySelectorAll('.fav-heart[data-fav="'+encodeURIComponent(username)+'"]').forEach(h=>{
+    h.classList.toggle("on", nowFav);
+    h.textContent = nowFav ? "♥" : "♡";
+  });
+  // お気に入りセクションを更新
+  loadFavorites();
+});
+
+async function loadFavorites(){
+  const sec=document.getElementById("favorites");
+  const root=document.getElementById("favList");
+  if(!sec||!root) return;
+  const favs=getFavs();
+  if(!favs.length){ sec.style.display="none"; root.innerHTML=""; return; }
+  // お気に入りのうち今オンラインの子を取得（modelsListで指定。strictを付けないのでオンラインのみ返る）
+  const params = "modelsList=" + favs.map(encodeURIComponent).join(",");
+  let models = await fetchModels(params, 100);
+  // お気に入り登録した本人だけに絞る（APIは補完で他も返すことがあるため）
+  if(models) models = models.filter(m=> favs.indexOf(m.username)>=0 && m.online);
+  if(!models || !models.length){
+    // お気に入りはあるが、今は誰も配信していない
+    sec.style.display="";
+    root.innerHTML="";
+    root.appendChild(el("div","pick-empty",t("fav_offline")));
+    return;
+  }
+  models.sort((a,b)=>b.viewers-a.viewers);
+  sec.style.display="";
+  root.innerHTML="";
+  const block=el("div","pick-block");
+  block.innerHTML=`<div class="pick-bar"><span class="pick-ic">💖</span><span class="pick-ttl">${t("fav_bar")}</span><span class="pick-sub">${models.length}${t("unit_people")}</span></div>`;
+  const strip=el("div","pick-strip");
+  models.forEach(c=>{
+    const card=el("div","pick-card");
+    card.innerHTML=pickCardHtml(c,"💖");
+    strip.appendChild(card);
+  });
+  block.appendChild(strip);
+  root.appendChild(block);
+}
+
 // 起動
 loadLive();
 loadPicks();
 loadGoals();
+loadFavorites();
 
 // experiences grid
 function renderExp(){
