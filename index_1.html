@@ -459,6 +459,11 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:36px 0 60px;font
 @keyframes sh{to{background-position:-200% 0}}
 .newbie-mark{position:absolute;top:8px;left:8px;font-size:18px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
 .vbadge{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;display:flex;align-items:center;gap:4px;box-shadow:0 0 10px rgba(46,230,166,.4)}
+.fav-heart{position:absolute;top:6px;right:6px;width:32px;height:32px;border:none;border-radius:50%;background:rgba(0,0,0,.42);color:#fff;font-size:17px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.18s;backdrop-filter:blur(4px);z-index:3}
+.fav-heart:hover{background:rgba(0,0,0,.6);transform:scale(1.12)}
+.fav-heart.on{color:#ff4d7f;text-shadow:0 0 10px rgba(255,77,127,.9)}
+.fav-heart.on:hover{color:#ff6b96}
+.fav-sec .pick-bar .pick-ttl{background:linear-gradient(90deg,#ff6fa5,#ff4d7f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .vbadge .dot{width:6px;height:6px;border-radius:99px;background:var(--live);animation:blink 1.4s infinite;box-shadow:var(--glow-live)}
 .pick-body{padding:11px 12px 13px}
 .pick-name{font-weight:700;font-size:14px;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -546,6 +551,18 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:36px 0 60px;font
     </div>
   </div>
 </header>
+
+<!-- FAVORITES -->
+<section class="sec fav-sec" id="favorites" style="display:none">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Your Favorites</div>
+      <h2 data-i18n-html="fav_h2">あなたの<em>お気に入り</em></h2>
+      <p data-i18n="fav_p">お気に入り登録した日本人キャストのうち、いま配信中の子を表示しています。</p>
+    </div>
+    <div id="favList"></div>
+  </div>
+</section>
 
 <!-- AUTO PICKS BY TAG -->
 <section class="sec" id="newfaces">
@@ -786,6 +803,8 @@ const I18N = {
     picks_h2:"<em>注目</em>のキャスト", picks_p:"いま配信中の日本人キャストを、盛り上がり・新人・タグ別に自動ピックアップ。リアルタイムで顔ぶれが変わります。各キャストの投稿（フィード）にも飛べます。",
     goal_h2:"彼女の<em>ヒーロー</em>になろう", goal_p:"いま目標（ゴール）に向かって応援を募っている日本人キャストたち。あなたのトークンが、彼女の目標達成を後押しします。",
     goal_bar:"🎯 目標に挑戦中", goal_empty:"いま目標を設定して配信中の日本人キャストが見つかりませんでした。時間をおいて再チェックしてください。", goal_cheer:"応援する",
+    fav_h2:"あなたの<em>お気に入り</em>", fav_p:"お気に入り登録した日本人キャストのうち、いま配信中の子を表示しています。",
+    fav_bar:"💖 お気に入り・配信中", fav_offline:"お気に入りのキャストは、いま配信していません。配信が始まると、ここに表示されます。",
     coin_h2:"トークン（コイン）の<em>仕組み</em>", coin_p:"Stripchatは「使った分だけ」の前払い式。月額や登録料はかからず、必要なときにトークンを買って使います。",
     coin_p1:"<b>トークン＝サイト内通貨</b><br>チップ、プライベートショー、限定コンテンツなどに使います。まとめて買うほど1枚あたりが割安になる仕組みです。",
     coin_p2:"<b>時期によってお得なキャンペーン</b><br>新規登録者向けのボーナスや割引などが随時行われています。内容は時期によって変わります。",
@@ -859,6 +878,8 @@ const I18N = {
     picks_h2:"<em>Featured</em> Cast", picks_p:"Japanese cam girls live right now, auto-curated by buzz and newcomers. The lineup changes in real time. You can also jump to each cast's feed.",
     goal_h2:"Be Her <em>Hero</em>", goal_p:"Japanese cam girls rallying support toward a goal right now. Your tokens help push her over the line.",
     goal_bar:"🎯 Chasing a goal", goal_empty:"No Japanese cam girls with an active goal are live right now. Please check back a little later.", goal_cheer:"Cheer her on",
+    fav_h2:"Your <em>Favorites</em>", fav_p:"Showing your favorited Japanese cam girls who are live right now.",
+    fav_bar:"💖 Favorites · live now", fav_offline:"None of your favorites are live right now. They'll appear here once they start streaming.",
     coin_h2:"How <em>Tokens</em> Work", coin_p:"Stripchat is prepaid — you pay only for what you use. No monthly fee, no signup fee. Just buy tokens when you need them.",
     coin_p1:"<b>Tokens = on-site currency</b><br>Used for tips, private shows, exclusive content and more. The more you buy at once, the cheaper each token gets.",
     coin_p2:"<b>Seasonal promotions</b><br>Bonuses and discounts for new members run from time to time. Offers change by season.",
@@ -942,6 +963,7 @@ function setLang(l, persist){
   if(typeof loadLive==="function") loadLive();
   if(typeof loadPicks==="function") loadPicks();
   if(typeof loadGoals==="function") loadGoals();
+  if(typeof loadFavorites==="function") loadFavorites();
   if(typeof runFilter==="function") runFilter();
   if(typeof updateLottoClock==="function") updateLottoClock();
 }
@@ -1286,6 +1308,7 @@ function pickCardHtml(c, ic){
     <div class="pick-thumb" ${thumbStyle}>
       ${c.thumb?"":'<span class="ph">'+ic+'</span>'}
       ${c.isNew?'<span class="newbie-mark">🔰</span>':''}
+      <button class="fav-heart${isFav(c.username)?' on':''}" data-fav="${encodeURIComponent(c.username)}" aria-label="favorite">${isFav(c.username)?'♥':'♡'}</button>
       ${c.online?`<span class="vbadge"><span class="dot"></span>${(c.viewers||0).toLocaleString()}</span>`:''}
     </div>
     <div class="pick-body">
@@ -1408,6 +1431,7 @@ function goalCardHtml(c){
     <div class="pick-thumb" ${thumbStyle}>
       ${c.thumb?"":'<span class="ph">🎯</span>'}
       <span class="goal-tag">🎯 GOAL</span>
+      <button class="fav-heart${isFav(c.username)?' on':''}" data-fav="${encodeURIComponent(c.username)}" aria-label="favorite">${isFav(c.username)?'♥':'♡'}</button>
       ${c.online?`<span class="vbadge"><span class="dot"></span>${(c.viewers||0).toLocaleString()}</span>`:''}
     </div>
     <div class="pick-body">
@@ -1417,10 +1441,81 @@ function goalCardHtml(c){
     </div>`;
 }
 
+// ===== お気に入り機能（ブラウザ保存・配信中の子だけ表示）=====
+const FAV_KEY = "livenavi_favs";
+function getFavs(){
+  try{ const v=localStorage.getItem(FAV_KEY); return v?JSON.parse(v):[]; }catch(e){ return []; }
+}
+function saveFavs(arr){
+  try{ localStorage.setItem(FAV_KEY, JSON.stringify(arr)); }catch(e){}
+}
+function isFav(username){
+  if(!username) return false;
+  return getFavs().indexOf(username)>=0;
+}
+function toggleFav(username){
+  if(!username) return;
+  let f=getFavs();
+  const i=f.indexOf(username);
+  if(i>=0) f.splice(i,1); else f.push(username);
+  saveFavs(f);
+  return i<0; // trueなら今追加された
+}
+
+// ハートボタンのクリック（イベント委譲：カードが再描画されても効く）
+document.addEventListener("click", function(ev){
+  const btn = ev.target.closest && ev.target.closest(".fav-heart");
+  if(!btn) return;
+  ev.preventDefault(); ev.stopPropagation();
+  const username = decodeURIComponent(btn.getAttribute("data-fav")||"");
+  const nowFav = toggleFav(username);
+  // このusernameのすべてのハートを更新
+  document.querySelectorAll('.fav-heart[data-fav="'+encodeURIComponent(username)+'"]').forEach(h=>{
+    h.classList.toggle("on", nowFav);
+    h.textContent = nowFav ? "♥" : "♡";
+  });
+  // お気に入りセクションを更新
+  loadFavorites();
+});
+
+async function loadFavorites(){
+  const sec=document.getElementById("favorites");
+  const root=document.getElementById("favList");
+  if(!sec||!root) return;
+  const favs=getFavs();
+  if(!favs.length){ sec.style.display="none"; root.innerHTML=""; return; }
+  // お気に入りのうち今オンラインの子を取得（modelsListで指定。strictを付けないのでオンラインのみ返る）
+  const params = "modelsList=" + favs.map(encodeURIComponent).join(",");
+  let models = await fetchModels(params, 100);
+  // お気に入り登録した本人だけに絞る（APIは補完で他も返すことがあるため）
+  if(models) models = models.filter(m=> favs.indexOf(m.username)>=0 && m.online);
+  if(!models || !models.length){
+    // お気に入りはあるが、今は誰も配信していない
+    sec.style.display="";
+    root.innerHTML="";
+    root.appendChild(el("div","pick-empty",t("fav_offline")));
+    return;
+  }
+  models.sort((a,b)=>b.viewers-a.viewers);
+  sec.style.display="";
+  root.innerHTML="";
+  const block=el("div","pick-block");
+  block.innerHTML=`<div class="pick-bar"><span class="pick-ic">💖</span><span class="pick-ttl">${t("fav_bar")}</span><span class="pick-sub">${models.length}${t("unit_people")}</span></div>`;
+  const strip=el("div","pick-strip");
+  models.forEach(c=>{
+    const card=el("div","pick-card");
+    card.innerHTML=pickCardHtml(c,"💖");
+    strip.appendChild(card);
+  });
+  block.appendChild(strip);
+  root.appendChild(block);
+}
+
 // 起動
 loadLive();
 loadPicks();
 loadGoals();
+loadFavorites();
 
 // experiences grid
 function renderExp(){
