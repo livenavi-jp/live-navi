@@ -294,9 +294,25 @@ nav{
 .fbtn{background:var(--bg2);border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:600;padding:8px 16px;border-radius:99px;cursor:pointer;transition:.18s}
 .fbtn:hover{border-color:var(--pink)}
 .fbtn.on{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 0 14px var(--glow-pink)}
-.filter-actions{display:flex;justify-content:flex-end;padding-top:8px}
+.filter-actions{display:flex;justify-content:flex-end;padding-top:8px;margin-bottom:22px}
 .filter-clear{background:transparent;border:none;color:var(--ink-dim);font-size:12px;cursor:pointer;text-decoration:underline}
 .filter-clear:hover{color:var(--ink)}
+
+/* accordion filter */
+.filter-acc{display:flex;flex-direction:column;gap:10px}
+.facc-item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s}
+.facc-item.open{border-color:var(--pink)}
+.facc-head{width:100%;display:flex;align-items:center;gap:11px;background:transparent;border:none;cursor:pointer;padding:16px 18px;color:var(--ink);font-size:15px;font-weight:700;text-align:left;transition:.15s}
+.facc-head:hover{background:var(--card2)}
+.facc-ic{font-size:18px}
+.facc-ttl{flex:1}
+.facc-count{background:var(--pink);color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px;box-shadow:0 0 10px var(--glow-pink)}
+.facc-head.has-sel .facc-ttl{color:var(--pink2)}
+.facc-arrow{font-size:12px;color:var(--ink-dim);transition:transform .25s}
+.facc-item.open .facc-arrow{transform:rotate(180deg)}
+.facc-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.facc-item.open .facc-body{max-height:320px}
+.facc-btns{display:flex;flex-wrap:wrap;gap:9px;padding:2px 18px 18px}
 
 /* ===== ranking ===== */
 .tabs{display:flex;gap:8px;margin-bottom:20px}
@@ -562,31 +578,6 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:36px 0 60px;font
   </div>
 </section>
 
-<!-- MOOD FILTER -->
-<section class="sec" id="mood">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-tag">Find Your Type</div>
-      <h2 data-i18n-html="mood_h2">理想のタイプで<em>絞り込む</em></h2>
-      <p data-i18n="mood_p">体型や状態を選ぶと、今すぐ会える日本人キャストが見つかります。複数選んでもOK。</p>
-    </div>
-    <div class="filter-panel reveal">
-      <div class="filter-row">
-        <span class="filter-label" data-i18n="filter_body">体型</span>
-        <div class="filter-btns" id="filterBody"></div>
-      </div>
-      <div class="filter-row">
-        <span class="filter-label" data-i18n="filter_state">状態</span>
-        <div class="filter-btns" id="filterState"></div>
-      </div>
-      <div class="filter-actions">
-        <button class="filter-clear" id="filterClear" data-i18n="filter_clear">条件をクリア</button>
-      </div>
-    </div>
-    <div class="reveal" id="filterResult"></div>
-  </div>
-</section>
-
 <!-- RANKING -->
 <section class="sec" id="ranking">
   <div class="wrap">
@@ -608,6 +599,22 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:36px 0 60px;font
       <p data-i18n="goal_p">いま目標（ゴール）に向かって応援を募っている日本人キャストたち。あなたのトークンが、彼女の目標達成を後押しします。</p>
     </div>
     <div class="reveal" id="goalList"></div>
+  </div>
+</section>
+
+<!-- FIND YOUR TYPE (accordion filter) -->
+<section class="sec" id="mood">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Find Your Type</div>
+      <h2 data-i18n-html="mood_h2">好みで<em>絞り込む</em></h2>
+      <p data-i18n="mood_p">カテゴリーを開いて、体型・特徴・配信スタイル・状態から選べます。複数選んでもOK。</p>
+    </div>
+    <div class="filter-acc reveal" id="filterAcc"></div>
+    <div class="filter-actions reveal">
+      <button class="filter-clear" id="filterClear" data-i18n="filter_clear">条件をクリア</button>
+    </div>
+    <div class="reveal" id="filterResult"></div>
   </div>
 </section>
 
@@ -773,7 +780,7 @@ const I18N = {
     lotto_cta:"▶ 無料登録して抽選に参加",
     lotto_note:"※本抽選はStripchat公式が実施しています。当選はランダムで、登録経路による有利・不利はありません。",
     live_h2:"いま<em>配信中</em>のキャスト", live_p:"オンライン状態はリアルタイムで自動更新。LIVEバッジの子は今すぐ会えます。",
-    mood_h2:"理想のタイプで<em>絞り込む</em>", mood_p:"体型や状態を選ぶと、今すぐ会える日本人キャストが見つかります。複数選んでもOK。",
+    mood_h2:"好みで<em>絞り込む</em>", mood_p:"カテゴリーを開いて、体型・特徴・配信スタイル・状態から選べます。複数選んでもOK。",
     filter_body:"体型", filter_state:"状態", filter_clear:"条件をクリア",
     rank_h2:"いま人気の<em>ランキング</em>", rank_p:"配信中の日本人キャストを、視聴者数のリアルタイム順で表示しています。",
     picks_h2:"<em>注目</em>のキャスト", picks_p:"いま配信中の日本人キャストを、盛り上がり・新人・タグ別に自動ピックアップ。リアルタイムで顔ぶれが変わります。各キャストの投稿（フィード）にも飛べます。",
@@ -802,7 +809,10 @@ const I18N = {
     pick_hot_ttl:"今盛り上がってる", pick_hot_sub:"ライブ配信中",
     pick_new_ttl:"おすすめ新人", pick_new_sub:"デビューしたて",
     body_thin:"細身", body_average:"標準", body_athletic:"アスリート", body_curvy:"グラマー", body_large:"ぽっちゃり",
-    state_new:"🔰 新人", state_boost:"🔥 今盛り上がってる",
+    cat_body:"体型", cat_specifics:"特徴", cat_style:"配信スタイル", cat_state:"状態",
+    spec_bigtits:"巨乳", spec_bigass:"美尻", spec_smalltits:"スレンダー", spec_tattoos:"タトゥー", spec_piercing:"ピアス", spec_shaven:"パイパン",
+    style_mobile:"📱 スマホ縦型",
+    state_new:"🔰 新人", state_boost:"🔥 今盛り上がってる", state_goal:"🎯 ゴール設定中",
     btn_watch:"▶ 今すぐ見る", btn_feed:"📷 投稿を見る", btn_more:"▽ もっと見る（あと{n}人）",
     live_err:"いま配信中の日本人キャストを読み込めませんでした。時間をおいて再度お試しください。",
     filter_empty:"選んだ条件に合う、いま配信中の日本人キャストが見つかりませんでした。条件を変えてお試しください。",
@@ -843,7 +853,7 @@ const I18N = {
     lotto_cta:"▶ Sign up free & enter the draw",
     lotto_note:"*This lottery is run by Stripchat. Winners are random; your signup route gives no advantage or disadvantage.",
     live_h2:"<em>Live</em> Right Now", live_p:"Online status updates in real time. Anyone with a LIVE badge is available to meet right now.",
-    mood_h2:"Find Your <em>Ideal Type</em>", mood_p:"Pick a body type or status to find Japanese cam girls live right now. Combine filters freely.",
+    mood_h2:"Filter by <em>Your Taste</em>", mood_p:"Open a category and pick from body, features, stream style and status. Combine as many as you like.",
     filter_body:"Body", filter_state:"Status", filter_clear:"Clear filters",
     rank_h2:"Trending <em>Ranking</em>", rank_p:"Japanese cam girls who are live now, ranked by real-time viewer count.",
     picks_h2:"<em>Featured</em> Cast", picks_p:"Japanese cam girls live right now, auto-curated by buzz and newcomers. The lineup changes in real time. You can also jump to each cast's feed.",
@@ -871,7 +881,10 @@ const I18N = {
     pick_hot_ttl:"Buzzing Now", pick_hot_sub:"Live now",
     pick_new_ttl:"New Faces", pick_new_sub:"Just debuted",
     body_thin:"Slim", body_average:"Average", body_athletic:"Athletic", body_curvy:"Curvy", body_large:"Plus-size",
-    state_new:"🔰 New", state_boost:"🔥 Buzzing now",
+    cat_body:"Body", cat_specifics:"Features", cat_style:"Stream style", cat_state:"Status",
+    spec_bigtits:"Big tits", spec_bigass:"Big ass", spec_smalltits:"Slender", spec_tattoos:"Tattoos", spec_piercing:"Piercing", spec_shaven:"Shaven",
+    style_mobile:"📱 Mobile vertical",
+    state_new:"🔰 New", state_boost:"🔥 Buzzing now", state_goal:"🎯 Has a goal",
     btn_watch:"▶ Watch now", btn_feed:"📷 View posts", btn_more:"▽ Show more ({n} more)",
     live_err:"Couldn't load Japanese cam girls who are live now. Please try again later.",
     filter_empty:"No Japanese cam girls matching your filters are live right now. Try different filters.",
@@ -1101,44 +1114,107 @@ async function loadLive(){
   renderRank(models);
 }
 
-// ===== 理想のタイプで絞り込む（FIND YOUR TYPE） =====
-// 体型・状態を選ぶと、日本人キャスト(girls/japanese)を維持したまま絞り込む。単独でも組み合わせでもOK。
-const BODY_OPTS = [
-  {key:"bodyTypeThin",     lblKey:"body_thin"},
-  {key:"bodyTypeAverage",  lblKey:"body_average"},
-  {key:"bodyTypeAthletic", lblKey:"body_athletic"},
-  {key:"bodyTypeCurvy",    lblKey:"body_curvy"},
-  {key:"bodyTypeLarge",    lblKey:"body_large"},
+// ===== 好みで絞り込む（大カテゴリー + 展開式アコーディオン）=====
+// 4カテゴリー：体型 / 特徴 / 配信スタイル / 状態。すべて tag=girls/japanese&strict=1 を維持。
+// 複数選択可。体型・状態は1つずつ、特徴は複数(OR)、スマホ縦型はトグル。
+const FILTER_CATS = [
+  {
+    id:"body", titleKey:"cat_body", icon:"💃", multi:false,
+    opts:[
+      {key:"bodyTypeThin",     lblKey:"body_thin"},
+      {key:"bodyTypeAverage",  lblKey:"body_average"},
+      {key:"bodyTypeAthletic", lblKey:"body_athletic"},
+      {key:"bodyTypeCurvy",    lblKey:"body_curvy"},
+      {key:"bodyTypeLarge",    lblKey:"body_large"},
+    ]
+  },
+  {
+    id:"specifics", titleKey:"cat_specifics", icon:"✨", multi:true,
+    opts:[
+      {key:"specificsBigTits",  lblKey:"spec_bigtits"},
+      {key:"specificsBigAss",   lblKey:"spec_bigass"},
+      {key:"specificsSmallTits",lblKey:"spec_smalltits"},
+      {key:"specificsTattoos",  lblKey:"spec_tattoos"},
+      {key:"specificsPiercing", lblKey:"spec_piercing"},
+      {key:"specificShaven",    lblKey:"spec_shaven"},
+    ]
+  },
+  {
+    id:"style", titleKey:"cat_style", icon:"📱", multi:false,
+    opts:[
+      {key:"broadcastMobile", lblKey:"style_mobile"},
+    ]
+  },
+  {
+    id:"state", titleKey:"cat_state", icon:"🔥", multi:false,
+    opts:[
+      {key:"isNew",       lblKey:"state_new"},
+      {key:"mlBoost",     lblKey:"state_boost"},
+      {key:"goalEnabled", lblKey:"state_goal"},
+    ]
+  },
 ];
-const STATE_OPTS = [
-  {key:"isNew",   lblKey:"state_new"},
-  {key:"mlBoost", lblKey:"state_boost"},
-];
-const filterSel = { body:null, state:null };
+// 選択状態： body/style/state は単一(文字列 or null)、specifics は配列
+const filterSel = { body:null, specifics:[], style:null, state:null };
+let openCat = null; // 現在開いているカテゴリーid
 
 function buildFilterParams(){
-  // 日本人タグは常に維持。strict=1 で「優先表示」ではなく「厳格な絞り込み」にする
   let params = "tag=girls/japanese&strict=1";
-  if(filterSel.state === "isNew")   params += "&isNew=1";
-  if(filterSel.state === "mlBoost") params += "&mlBoost=1";
-  if(filterSel.body) params += "&profileBodyType=" + filterSel.body;
+  if(filterSel.body)  params += "&profileBodyType=" + filterSel.body;
+  if(filterSel.specifics.length) params += "&profileSpecifics=" + filterSel.specifics.join(",");
+  if(filterSel.style === "broadcastMobile") params += "&broadcastMobile=1";
+  if(filterSel.state === "isNew")       params += "&isNew=1";
+  if(filterSel.state === "mlBoost")     params += "&mlBoost=1";
+  if(filterSel.state === "goalEnabled") params += "&goalEnabled=1";
   return params;
 }
 
+function isSelected(catId, key){
+  if(catId==="specifics") return filterSel.specifics.indexOf(key)>=0;
+  return filterSel[catId]===key;
+}
+function toggleSel(cat, key){
+  if(cat.id==="specifics"){
+    const i=filterSel.specifics.indexOf(key);
+    if(i>=0) filterSel.specifics.splice(i,1); else filterSel.specifics.push(key);
+  } else {
+    filterSel[cat.id] = (filterSel[cat.id]===key ? null : key);
+  }
+}
+// カテゴリーごとの選択数（バッジ表示用）
+function catCount(cat){
+  if(cat.id==="specifics") return filterSel.specifics.length;
+  return filterSel[cat.id] ? 1 : 0;
+}
+
 function renderFilterButtons(){
-  const fb=$("#filterBody"), fs=$("#filterState");
-  if(!fb||!fs) return;
-  fb.innerHTML=""; fs.innerHTML="";
-  BODY_OPTS.forEach(o=>{
-    const b=el("button","fbtn"+(filterSel.body===o.key?" on":""),t(o.lblKey));
-    b.onclick=()=>{ filterSel.body = (filterSel.body===o.key?null:o.key); renderFilterButtons(); runFilter(); };
-    fb.appendChild(b);
+  const acc=$("#filterAcc");
+  if(!acc) return;
+  acc.innerHTML="";
+  FILTER_CATS.forEach(cat=>{
+    const n=catCount(cat);
+    const wrap=el("div","facc-item"+(openCat===cat.id?" open":""));
+    // ヘッダー（大カテゴリーボタン）
+    const head=el("button","facc-head"+(n>0?" has-sel":""));
+    head.innerHTML=`<span class="facc-ic">${cat.icon}</span><span class="facc-ttl">${t(cat.titleKey)}</span>${n>0?`<span class="facc-count">${n}</span>`:""}<span class="facc-arrow">▾</span>`;
+    head.onclick=()=>{ openCat = (openCat===cat.id? null : cat.id); renderFilterButtons(); };
+    wrap.appendChild(head);
+    // 中身（展開部）
+    const body=el("div","facc-body");
+    const btns=el("div","facc-btns");
+    cat.opts.forEach(o=>{
+      const b=el("button","fbtn"+(isSelected(cat.id,o.key)?" on":""),t(o.lblKey));
+      b.onclick=()=>{ toggleSel(cat,o.key); renderFilterButtons(); runFilter(); };
+      btns.appendChild(b);
+    });
+    body.appendChild(btns);
+    wrap.appendChild(body);
+    acc.appendChild(wrap);
   });
-  STATE_OPTS.forEach(o=>{
-    const b=el("button","fbtn"+(filterSel.state===o.key?" on":""),t(o.lblKey));
-    b.onclick=()=>{ filterSel.state = (filterSel.state===o.key?null:o.key); renderFilterButtons(); runFilter(); };
-    fs.appendChild(b);
-  });
+}
+
+function anyFilterSelected(){
+  return !!(filterSel.body || filterSel.specifics.length || filterSel.style || filterSel.state);
 }
 
 let filterToken = 0;
@@ -1146,7 +1222,7 @@ async function runFilter(){
   const root=$("#filterResult");
   const myToken = ++filterToken;
   // 何も選ばれていなければ結果エリアを空に
-  if(!filterSel.body && !filterSel.state){ root.innerHTML=""; return; }
+  if(!anyFilterSelected()){ root.innerHTML=""; return; }
   // ローディング
   root.innerHTML="";
   const grid=el("div","pick-strip");
@@ -1180,7 +1256,7 @@ async function runFilter(){
   root.appendChild(block);
 }
 
-$("#filterClear").onclick=()=>{ filterSel.body=null; filterSel.state=null; renderFilterButtons(); $("#filterResult").innerHTML=""; };
+$("#filterClear").onclick=()=>{ filterSel.body=null; filterSel.specifics=[]; filterSel.style=null; filterSel.state=null; openCat=null; renderFilterButtons(); $("#filterResult").innerHTML=""; };
 renderFilterButtons();
 
 
