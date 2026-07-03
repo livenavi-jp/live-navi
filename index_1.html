@@ -24,7 +24,7 @@
 <meta name="description" content="Stripchatで活躍する日本人キャストをリアルタイム表示。人気ランキング・新人情報・料金ガイドで、あなたの推しがすぐ見つかる。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Poppins:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0a0610;
@@ -222,6 +222,26 @@ nav{
   border-radius:8px;
 }
 .hero p{font-size:16px;color:var(--ink-dim);max-width:560px;margin:0 auto 32px}
+
+/* ===== hero logo (LIVE Navi) ===== */
+.hero-logo{font-family:"Poppins",sans-serif;font-weight:800;font-size:clamp(46px,10vw,84px);letter-spacing:-.01em;line-height:1;display:inline-flex;align-items:center;margin-bottom:16px;
+  background:linear-gradient(100deg,#ff7eb3 0%,#ff3d7f 30%,#9d6bff 70%,#7ea8ff 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 6px 26px rgba(255,61,127,.35))}
+.hero-logo .live{position:relative;display:inline-block}
+.hero-logo .live::after{content:"LIVE";position:absolute;inset:0;-webkit-text-fill-color:#fff;color:#fff;
+  text-shadow:0 0 10px rgba(255,61,127,.95),0 0 26px rgba(255,61,127,.75),0 0 52px rgba(255,61,127,.5);
+  animation:liveGlow 3.4s ease-in-out infinite;pointer-events:none}
+.hero-logo .sp{-webkit-text-fill-color:transparent;display:inline-block;width:.22em}
+.hero-logo .n{font-weight:600}
+.hero-logo .livedot{-webkit-text-fill-color:initial;width:.16em;height:.16em;border-radius:50%;background:var(--live);display:inline-block;margin-left:.22em;box-shadow:0 0 10px var(--live),0 0 22px var(--live);animation:liveDot 1.6s infinite}
+@keyframes liveGlow{0%,100%{opacity:.5}50%{opacity:.92}}
+@keyframes liveDot{50%{opacity:.4}}
+.hero-sub{font-family:var(--serif);font-weight:800;font-size:clamp(22px,4.5vw,34px);line-height:1.4;color:var(--ink);margin-bottom:20px!important;max-width:none!important;text-shadow:0 0 18px rgba(244,236,255,.2)}
+.hero-sub em{font-style:normal;color:var(--pink2);text-shadow:var(--glow-pink)}
+/* 日本語版（明るい背景）ではLIVEの白発光を濃いピンク発光に */
+html.lang-ja .hero-logo .live::after{-webkit-text-fill-color:#ff3d7f;color:#ff3d7f;text-shadow:0 0 12px rgba(255,61,127,.6),0 0 26px rgba(255,61,127,.35)}
+html.lang-ja .hero-sub{text-shadow:none}
 .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .btn-main{
   background:linear-gradient(90deg,var(--pink),#ff5c95);
@@ -535,7 +555,10 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:36px 0 60px;font
 <header class="hero">
   <div class="wrap">
     <span class="eyebrow" data-i18n="hero_eyebrow">JAPANESE CAST · CURATED GUIDE</span>
-    <h1 class="reveal" data-i18n-html="hero_h1">今すぐ会える<em>推し</em>が、<br>あなたに応えてくれる。</h1>
+    <div class="hero-logo reveal">
+      <span class="live">LIVE</span><span class="sp"></span><span class="n">Navi</span><span class="livedot"></span>
+    </div>
+    <p class="hero-sub reveal" data-i18n-html="hero_h1">今すぐ会える<em>推し</em>が、あなたに応えてくれる。</p>
     <p class="reveal" data-i18n-html="hero_p">Stripchatで活躍する日本人キャストを厳選紹介。<br>言葉が通じる安心感で、今すぐ無料で会いに行こう。</p>
     <div class="hero-btns reveal">
       <a class="btn-main" href="#" data-aff data-i18n="hero_btn_main">▶ 無料で今すぐ見る</a>
