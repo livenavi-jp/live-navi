@@ -224,7 +224,7 @@ nav{
 .hero p{font-size:16px;color:var(--ink-dim);max-width:560px;margin:0 auto 32px}
 
 /* ===== hero logo (LIVE Navi) ===== */
-.hero-logo{font-family:"Poppins",sans-serif;font-weight:800;font-size:clamp(46px,10vw,84px);letter-spacing:-.01em;line-height:1;display:inline-flex;align-items:center;margin-bottom:16px;
+.hero-logo{font-family:"Poppins",sans-serif;font-weight:800;font-size:clamp(46px,10vw,84px);letter-spacing:-.01em;line-height:1;display:flex;justify-content:center;align-items:center;margin:0 auto 16px;
   background:linear-gradient(100deg,#ff7eb3 0%,#ff3d7f 30%,#9d6bff 70%,#7ea8ff 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 6px 26px rgba(255,61,127,.35))}
@@ -1394,6 +1394,11 @@ async function loadPicks(){
   // 各枠の骨組みを先に並べる
   const slots={};
   PICK_BLOCKS.forEach(b=>{const sk=pickSkeleton(b);slots[b.key]=sk;picksRoot.appendChild(sk);});
+  // コイン抽選セクションを「おすすめ新人(newbie)」と「スマホ縦型(mobile)」の間に差し込む
+  const lottoSec=document.getElementById("lotto");
+  if(lottoSec && slots["mobile"]){
+    picksRoot.insertBefore(lottoSec, slots["mobile"]);
+  }
   // 各枠を順に取得して差し替え
   for(const b of PICK_BLOCKS){
     let models = await fetchModels(b.params, b.fetchLimit);
