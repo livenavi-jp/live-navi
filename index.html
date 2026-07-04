@@ -477,6 +477,10 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:36px 0 60px;font
 .pick-ttl em{font-style:normal;color:var(--pink2)}
 .pick-sub{font-size:12px;color:var(--ink-faint);margin-left:auto;white-space:nowrap}
 .pick-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:13px;padding:4px 2px 14px}
+.pick-strip.cols6{grid-template-columns:repeat(6,1fr)}
+.pick-strip.cols5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:900px){.pick-strip.cols6,.pick-strip.cols5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.pick-strip.cols6,.pick-strip.cols5{grid-template-columns:repeat(2,1fr)}}
 .pick-strip::-webkit-scrollbar{height:6px}
 .pick-strip::-webkit-scrollbar-thumb{background:var(--card2);border-radius:99px}
 .pick-card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.25s;position:relative}
@@ -568,18 +572,6 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:36px 0 60px;font
     </div>
     <p class="hero-sub reveal" data-i18n-html="hero_h1">今すぐ会える<em>推し</em>が、あなたに応えてくれる。</p>
     <p class="reveal" data-i18n-html="hero_p">Stripchatで活躍する日本人キャストを厳選紹介。<br>言葉が通じる安心感で、今すぐ無料で会いに行こう。</p>
-    <div class="hero-btns reveal">
-      <a class="btn-main" href="#" data-aff data-i18n="hero_btn_main">▶ 無料で今すぐ見る</a>
-      <a class="btn-ghost" href="#howto" data-i18n="hero_btn_ghost">使い方を見る</a>
-    </div>
-    <div class="hero-note" data-i18n="hero_note">18歳以上限定 · 登録無料 · クレジットカード不要</div>
-    <div class="trust-row">
-      <span class="trust-chip"><span class="ic">✓</span><span data-i18n="chip_free30">登録は無料・30秒</span></span>
-      <span class="trust-chip"><span class="ic">✓</span><span data-i18n="chip_nocard">クレカ登録なしでOK</span></span>
-      <span class="trust-chip"><span class="ic">✓</span><span data-i18n="chip_prepaid">使った分だけの前払い式</span></span>
-      <span class="trust-chip"><span class="ic">✓</span><span data-i18n="chip_cancel">退会はいつでも簡単</span></span>
-      <span class="trust-chip"><span class="ic">✓</span><span data-i18n="chip_jp">日本語で利用可能</span></span>
-    </div>
   </div>
 </header>
 
@@ -856,6 +848,7 @@ const I18N = {
     foot_ranking:"ランキング", foot_new:"新人一覧", foot_howto:"使い方ガイド", foot_coin:"料金ガイド", foot_about:"このサイトについて", foot_disc:"免責事項",
     foot_note:"当サイトはStripchatアフィリエイトプログラム参加サイトです。<br>本サービスは18歳以上を対象としています。未成年者のアクセスはご遠慮ください。",
     // JS-generated
+    pick_live_ttl:"いま配信中の日本人", pick_live_sub:"ライブ配信中",
     pick_hot_ttl:"今盛り上がってる", pick_hot_sub:"ライブ配信中",
     pick_new_ttl:"おすすめ新人", pick_new_sub:"デビューしたて",
     pick_mobile_ttl:"スマホ縦型で配信中", pick_mobile_sub:"タテ画面・スマホ最適",
@@ -933,6 +926,7 @@ const I18N = {
     final_h2:"Go <span class=\"accent\">meet her.</span>", final_p:"Popular casts are live this very moment. Sign up in 30 seconds, totally free, and open the door.", final_cta:"▶ Start Stripchat for free",
     foot_ranking:"Ranking", foot_new:"New casts", foot_howto:"How-to guide", foot_coin:"Token guide", foot_about:"About this site", foot_disc:"Disclaimer",
     foot_note:"This site participates in the Stripchat affiliate program.<br>This service is intended for adults 18+. Minors are not permitted to access it.",
+    pick_live_ttl:"Japanese Cast Live Now", pick_live_sub:"Streaming now",
     pick_hot_ttl:"Buzzing Now", pick_hot_sub:"Live now",
     pick_new_ttl:"New Faces", pick_new_sub:"Just debuted",
     pick_mobile_ttl:"Live in Vertical", pick_mobile_sub:"Mobile-optimized",
@@ -1061,11 +1055,12 @@ const GAS_URL = "";
 
 // 自動ピックアップする4枠（各枠が公式APIのどのパラメータで取得するか）
 const PICK_BLOCKS = [
-  {key:"hot",    ic:"🔥", ttlKey:"pick_hot_ttl", subKey:"pick_hot_sub", params:"tag=girls/japanese&strict=1&mlBoost=1"},
-  {key:"newbie", ic:"🔰", ttlKey:"pick_new_ttl", subKey:"pick_new_sub", params:"tag=girls/japanese&strict=1&isNew=1", onlyNew:true, fetchLimit:200},
-  {key:"mobile", ic:"📱", ttlKey:"pick_mobile_ttl", subKey:"pick_mobile_sub", params:"tag=girls/japanese&strict=1&broadcastMobile=1", fetchLimit:100},
-  {key:"popular",ic:"👑", ttlKey:"pick_pop_ttl", subKey:"pick_pop_sub", params:"tag=girls/japanese&strict=1", fetchLimit:200, sortBy:"favorited"},
-  {key:"toy",    ic:"💫", ttlKey:"pick_toy_ttl", subKey:"pick_toy_sub", params:"tag=girls/japanese&strict=1&filterInteractiveToy=lovense", fetchLimit:200},
+  {key:"livejp", ic:"🌸", ttlKey:"pick_live_ttl", subKey:"pick_live_sub", params:"tag=girls/japanese&strict=1", fetchLimit:200, cols:6, init:24},
+  {key:"hot",    ic:"🔥", ttlKey:"pick_hot_ttl", subKey:"pick_hot_sub", params:"tag=girls/japanese&strict=1&mlBoost=1", cols:5, init:15},
+  {key:"newbie", ic:"🔰", ttlKey:"pick_new_ttl", subKey:"pick_new_sub", params:"tag=girls/japanese&strict=1&isNew=1", onlyNew:true, fetchLimit:200, cols:5, init:15},
+  {key:"mobile", ic:"📱", ttlKey:"pick_mobile_ttl", subKey:"pick_mobile_sub", params:"tag=girls/japanese&strict=1&broadcastMobile=1", fetchLimit:100, cols:5, init:15},
+  {key:"popular",ic:"👑", ttlKey:"pick_pop_ttl", subKey:"pick_pop_sub", params:"tag=girls/japanese&strict=1", fetchLimit:200, sortBy:"favorited", cols:5, init:15},
+  {key:"toy",    ic:"💫", ttlKey:"pick_toy_ttl", subKey:"pick_toy_sub", params:"tag=girls/japanese&strict=1&filterInteractiveToy=lovense", fetchLimit:200, cols:5, init:15},
 ];
 const PICK_LIMIT = 60;       // 各枠の取得人数（女性のみに絞ると減るため多めに取得）
 const JP_FILTER = ""; // 日本語絞り込みは各枠のタグ girls/japanese が担うため共通フィルタは不要
@@ -1362,25 +1357,26 @@ function pickCardHtml(c, ic){
 function renderPickBlock(b, models){
   const block=el("div","pick-block");
   const n = models?models.length:0;
+  const init = b.init || 8;
   block.innerHTML=`<div class="pick-bar">
       <span class="pick-ic">${b.ic}</span>
       <span class="pick-ttl">${t(b.ttlKey)}</span>
       <span class="pick-sub">${n?t(b.subKey)+'・'+n+t("unit_people"):t(b.subKey)}</span>
     </div>`;
-  const strip=el("div","pick-strip");
+  const strip=el("div","pick-strip cols"+(b.cols||5));
   if(!models || !models.length){
     strip.appendChild(el("div","pick-empty",t("pick_empty")));
     block.appendChild(strip);
   }else{
     models.forEach((c,i)=>{
-      const card=el("div","pick-card"+(i>=PICK_INIT?" hidden":""));
+      const card=el("div","pick-card"+(i>=init?" hidden":""));
       card.innerHTML=pickCardHtml(c, b.ic);
       strip.appendChild(card);
     });
     block.appendChild(strip);
-    if(models.length>PICK_INIT){
+    if(models.length>init){
       const mw=el("div","more-wrap");
-      const btn=el("button","more-btn",t("btn_more").replace("{n}", models.length-PICK_INIT));
+      const btn=el("button","more-btn",t("btn_more").replace("{n}", models.length-init));
       btn.onclick=()=>{strip.querySelectorAll(".pick-card.hidden").forEach(x=>x.classList.remove("hidden"));mw.remove();};
       mw.appendChild(btn);block.appendChild(mw);
     }
@@ -1422,8 +1418,8 @@ async function loadPicks(){
       if(b.onlyNew) models = models.filter(c=>c.isNew);
       // カスタムソート（お気に入り上位など）
       if(b.sortBy==="favorited") models.sort((a,b)=>b.favorited-a.favorited);
-      // 表示枚数を整える
-      models = models.slice(0, 30);
+      // 表示枚数の上限（配信中の全員枠は多めに、他は控えめに）
+      models = models.slice(0, b.cols===6 ? 60 : 30);
     }
     const real = renderPickBlock(b, models);
     if(slots[b.key] && slots[b.key].parentNode){
