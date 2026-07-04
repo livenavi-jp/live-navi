@@ -1055,9 +1055,9 @@ const GAS_URL = "";
 
 // 自動ピックアップする4枠（各枠が公式APIのどのパラメータで取得するか）
 const PICK_BLOCKS = [
-  {key:"livejp", ic:"🌸", ttlKey:"pick_live_ttl", subKey:"pick_live_sub", params:"tag=girls/japanese&strict=1", fetchLimit:200, cols:6, init:24},
+  {key:"livejp", ic:"🌸", ttlKey:"pick_live_ttl", subKey:"pick_live_sub", params:"tag=girls/japanese", fetchLimit:200, cols:6, init:24, jpStrict:true},
   {key:"hot",    ic:"🔥", ttlKey:"pick_hot_ttl", subKey:"pick_hot_sub", params:"tag=girls/japanese&strict=1&mlBoost=1", cols:5, init:15},
-  {key:"newbie", ic:"🔰", ttlKey:"pick_new_ttl", subKey:"pick_new_sub", params:"tag=girls/japanese&strict=1&isNew=1", onlyNew:true, fetchLimit:200, cols:5, init:15},
+  {key:"newbie", ic:"🔰", ttlKey:"pick_new_ttl", subKey:"pick_new_sub", params:"tag=girls/japanese&isNew=1", onlyNew:true, fetchLimit:200, cols:5, init:15, jpStrict:true},
   {key:"mobile", ic:"📱", ttlKey:"pick_mobile_ttl", subKey:"pick_mobile_sub", params:"tag=girls/japanese&strict=1&broadcastMobile=1", fetchLimit:100, cols:5, init:15},
   {key:"popular",ic:"👑", ttlKey:"pick_pop_ttl", subKey:"pick_pop_sub", params:"tag=girls/japanese&strict=1", fetchLimit:200, sortBy:"favorited", cols:5, init:15},
   {key:"toy",    ic:"💫", ttlKey:"pick_toy_ttl", subKey:"pick_toy_sub", params:"tag=girls/japanese&strict=1&filterInteractiveToy=lovense", fetchLimit:200, cols:5, init:15},
@@ -1410,6 +1410,18 @@ async function loadPicks(){
       if(b.looseCountry){
         // 新人枠：日本語配信の女性新人を広く拾う（国の厳密フィルタは外す）
         models = models.filter(isFemale);
+      }else if(b.jpStrict){
+        // いま配信中枠：strictを外して多く取得し、本物の日本人だけをコードで厳選
+        // （女性 かつ 日本語を話す かつ 中韓を含まない かつ 国が日本 or 日本語のみ配信）
+        models = models.filter(function(c){
+          if(!isFemale(c)) return false;
+          if(!speaksJa(c)) return false;
+          if(c.languages.indexOf("zh")!==-1) return false;
+          if(c.languages.indexOf("ko")!==-1) return false;
+          // 国が日本、または languages が日本語のみ（海外の日本語話者を排除）
+          const onlyJa = c.languages.length===1 && c.languages[0]==="ja";
+          return c.country==="jp" || onlyJa;
+        });
       }else{
         // 通常枠：女性＋日本に絞る（男性・海外を除外）
         models = models.filter(passFilter);
