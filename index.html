@@ -1418,9 +1418,9 @@ async function loadPicks(){
           if(!speaksJa(c)) return false;
           if(c.languages.indexOf("zh")!==-1) return false;
           if(c.languages.indexOf("ko")!==-1) return false;
-          // 国が日本、または「日本語を話し中韓を含まない」（日本語+英語の日本人も拾う）
-          // ※海外のアジア言語話者は上の zh/ko 除外で排除済み
-          return c.country==="jp" || speaksJa(c);
+          // 確実に日本人だけを残す：国が日本、または「日本語のみ」で配信（海外の日本語話者を排除）
+          const onlyJa = c.languages.length===1 && c.languages[0]==="ja";
+          return c.country==="jp" || onlyJa;
         });
       }else{
         // 通常枠：女性＋日本に絞る（男性・海外を除外）
