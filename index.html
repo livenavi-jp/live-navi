@@ -1093,7 +1093,7 @@ function normModel(m){
     languages: Array.isArray(m.languages) ? m.languages.map(x=>String(x).toLowerCase()) : [],
     favorited: m.favoritedCount || 0,
     // 静止画を優先（スマホでは動く preview 画像が表示されないことがあるため）
-    thumb: m.snapshotUrl || m.previewUrlThumbBig || m.previewUrl || m.popularSnapshotUrl || m.widgetPreviewUrl || m.avatarUrl || ""
+    thumb: m.previewUrlThumbBig || m.previewUrl || m.avatarUrl || m.snapshotUrl || m.popularSnapshotUrl || m.widgetPreviewUrl || ""
   };
 }
 // 日本語を話すキャスト
