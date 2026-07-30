@@ -595,7 +595,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:36px 0 60px;font
       <h2 data-i18n-html="picks_h2"><em>注目</em>のキャスト</h2>
       <p data-i18n="picks_p">いま配信中の日本人キャストを、盛り上がり・新人・タグ別に自動ピックアップ。リアルタイムで顔ぶれが変わります。各キャストの投稿（フィード）にも飛べます。</p>
     </div>
-    <div class="reveal" id="picks"></div>
+    <div id="picks"></div>
   </div>
 </section>
 
@@ -626,7 +626,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:36px 0 60px;font
       <h2 data-i18n-html="rank_h2">いま人気の<em>ランキング</em></h2>
       <p data-i18n="rank_p">配信中の日本人キャストを、視聴者数のリアルタイム順で表示しています。</p>
     </div>
-    <div class="rank-list reveal" id="rankList"></div>
+    <div class="rank-list" id="rankList"></div>
   </div>
 </section>
 
@@ -638,7 +638,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:36px 0 60px;font
       <h2 data-i18n-html="goal_h2">彼女の<em>ヒーロー</em>になろう</h2>
       <p data-i18n="goal_p">いま目標（ゴール）に向かって応援を募っている日本人キャストたち。あなたのトークンが、彼女の目標達成を後押しします。</p>
     </div>
-    <div class="reveal" id="goalList"></div>
+    <div id="goalList"></div>
   </div>
 </section>
 
@@ -650,11 +650,11 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:36px 0 60px;font
       <h2 data-i18n-html="mood_h2">好みで<em>絞り込む</em></h2>
       <p data-i18n="mood_p">カテゴリーを開いて、体型・特徴・配信スタイル・状態から選べます。複数選んでもOK。</p>
     </div>
-    <div class="filter-acc reveal" id="filterAcc"></div>
+    <div class="filter-acc" id="filterAcc"></div>
     <div class="filter-actions reveal">
       <button class="filter-clear" id="filterClear" data-i18n="filter_clear">条件をクリア</button>
     </div>
-    <div class="reveal" id="filterResult"></div>
+    <div id="filterResult"></div>
   </div>
 </section>
 
@@ -1635,9 +1635,21 @@ setInterval(updateLottoClock, 1000);
 
 
 
-// reveal on scroll
-const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
-document.querySelectorAll(".reveal").forEach(r=>io.observe(r));
+// reveal on scroll（スマホ等で確実に表示されるよう複数の安全策つき）
+function revealAll(){ document.querySelectorAll(".reveal").forEach(r=>r.classList.add("in")); }
+let io=null;
+if("IntersectionObserver" in window){
+  io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:0, rootMargin:"0px 0px 200px 0px"});
+  document.querySelectorAll(".reveal").forEach(r=>io.observe(r));
+  // 動的に増えた .reveal も拾えるよう、時々見回して未表示を監視に追加
+  setInterval(function(){ document.querySelectorAll(".reveal:not(.in)").forEach(r=>io.observe(r)); }, 1500);
+}else{
+  // 古い環境では全部表示
+  revealAll();
+}
+// 安全網：スクロールされたら全表示。かつ念のため一定時間後に全表示（取りこぼし防止）
+window.addEventListener("scroll", revealAll, {passive:true, once:true});
+setTimeout(revealAll, 3000);
 </script>
 </body>
 </html>
