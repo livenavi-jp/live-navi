@@ -1075,6 +1075,14 @@ function affLink(username, path){
   u += `&userId=${encodeURIComponent(AFF_ID)}`;
   return u;
 }
+// data-aff が付いた登録ボタン（無料で見る・無料登録など）に、紹介リンクを一括で設定する
+function wireAffButtons(){
+  document.querySelectorAll("[data-aff]").forEach(function(a){
+    a.href = affLink();           // userIdだけの一般登録リンク
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+}
 // 公式APIのデータURL（日本人＋指定パラメータ）
 function apiUrl(params, lim){
   const base = JP_FILTER ? `${JP_FILTER}&${params}` : params;
@@ -1577,6 +1585,7 @@ async function loadFavorites(){
 }
 
 // 起動
+wireAffButtons();
 loadLive();
 loadPicks();
 loadGoals();
