@@ -466,7 +466,28 @@ html.lang-ja .hero-sub{text-shadow:none}
 /* ===== footer ===== */
 footer{border-top:1px solid var(--line);margin-top:60px;padding:36px 0 60px;font-size:13px;color:var(--ink-faint)}
 .foot-links{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:18px}
-.foot-links a{color:var(--ink-dim)}
+.foot-links a{color:var(--ink-dim);cursor:pointer}
+.foot-links a:hover{color:var(--ink)}
+
+/* ===== 情報モーダル ===== */
+.info-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+.info-modal.open{display:flex}
+.info-overlay{position:absolute;inset:0;background:rgba(6,3,12,.72);backdrop-filter:blur(6px)}
+.info-box{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;
+  max-width:640px;width:100%;max-height:82vh;overflow-y:auto;padding:34px 30px 32px;
+  box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.info-x{position:absolute;top:14px;right:16px;width:34px;height:34px;border:none;border-radius:50%;
+  background:var(--bg2);color:var(--ink-dim);font-size:22px;line-height:1;cursor:pointer;transition:.18s}
+.info-x:hover{background:var(--pink);color:#fff}
+.info-page h3{font-family:var(--serif);font-size:22px;font-weight:800;margin-bottom:16px;color:var(--ink);
+  background:linear-gradient(90deg,var(--pink2),var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.info-page p{font-size:14px;line-height:1.9;color:var(--ink-dim);margin-bottom:14px}
+.info-page p b{color:var(--ink);font-weight:700}
+.info-meta{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:13px!important;color:var(--ink-faint)!important}
+/* 言語に応じて表示切替（html.lang-ja / lang-en と連動）*/
+.info-page .en{display:none}
+html.lang-en .info-page .ja{display:none}
+html.lang-en .info-page .en{display:block}
 .foot-note{line-height:1.8;font-size:12px}
 
 /* ===== tag picks (auto) ===== */
@@ -787,8 +808,9 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:36px 0 60px;font
       <a href="#newfaces" data-i18n="foot_new">新人一覧</a>
       <a href="#howto" data-i18n="foot_howto">使い方ガイド</a>
       <a href="#coin" data-i18n="foot_coin">料金ガイド</a>
-      <a href="#" data-i18n="foot_about">このサイトについて</a>
-      <a href="#" data-i18n="foot_disc">免責事項</a>
+      <a href="#" data-modal="about" data-i18n="foot_about">このサイトについて</a>
+      <a href="#" data-modal="disc" data-i18n="foot_disc">免責事項</a>
+      <a href="#" data-modal="privacy" data-i18n="foot_privacy">プライバシーポリシー</a>
     </div>
     <div class="foot-note">
       <span data-i18n-html="foot_note">当サイトはStripchatアフィリエイトプログラム参加サイトです。<br>
@@ -797,6 +819,79 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:36px 0 60px;font
     </div>
   </div>
 </footer>
+
+<!-- ===== 情報モーダル（このサイトについて／免責事項／プライバシーポリシー）===== -->
+<div class="info-modal" id="infoModal" aria-hidden="true">
+  <div class="info-overlay" data-close></div>
+  <div class="info-box" role="dialog" aria-modal="true">
+    <button class="info-x" data-close aria-label="close">×</button>
+
+    <!-- このサイトについて -->
+    <div class="info-page" data-page="about">
+      <div class="ja">
+        <h3>このサイトについて</h3>
+        <p>「ライブナビ（LIVE Navi）」は、ライブ配信プラットフォーム「Stripchat」で配信している日本人キャストを紹介する、情報ガイドサイトです。</p>
+        <p>当サイトは、配信中のキャストをリアルタイムで一覧表示し、人気ランキングや新人情報、料金（トークン）の仕組みなどを、日本語でわかりやすくご案内することを目的としています。</p>
+        <p>当サイト自体は配信を行っておらず、各キャストの配信ページへは、Stripchatの公式ページへ移動してご覧いただく形となります。</p>
+        <p>当サイトは18歳以上の方を対象としています。</p>
+        <p class="info-meta">運営者：ライブナビ運営<br>お問い合わせ：lunalive.affiliate@gmail.com</p>
+      </div>
+      <div class="en">
+        <h3>About This Site</h3>
+        <p>LIVE Navi is an information guide that introduces Japanese cast members streaming on the live platform Stripchat.</p>
+        <p>Our aim is to list currently live casts in real time and explain popularity rankings, new faces, and how tokens work — all in clear Japanese.</p>
+        <p>This site does not host any streams itself. To watch a cast, you are directed to their page on the official Stripchat site.</p>
+        <p>This site is intended for adults aged 18 and over.</p>
+        <p class="info-meta">Operator: LIVE Navi<br>Contact: lunalive.affiliate@gmail.com</p>
+      </div>
+    </div>
+
+    <!-- 免責事項 -->
+    <div class="info-page" data-page="disc" hidden>
+      <div class="ja">
+        <h3>免責事項</h3>
+        <p>当サイトは、Stripchatのアフィリエイトプログラム（StripCash）に参加しており、当サイト経由でのご登録・ご利用に応じて、運営者が紹介報酬を受け取る場合があります。</p>
+        <p>当サイトに表示されるキャスト情報・配信状況・視聴者数などは、Stripchatが提供する公式データをもとにリアルタイムで取得・表示していますが、その正確性・最新性を保証するものではありません。実際の配信状況や料金は、Stripchat公式ページでご確認ください。</p>
+        <p>当サイトからリンクする外部サイト（Stripchat等）の内容・サービス・取引については、当サイトは一切の責任を負いません。外部サイトのご利用は、各サイトの利用規約・プライバシーポリシーに従ってください。</p>
+        <p>当サイトのご利用によって生じたいかなる損害についても、運営者は責任を負いかねます。あらかじめご了承ください。</p>
+        <p>当サイトは18歳以上の方を対象としています。18歳未満の方のご利用はお断りします。</p>
+      </div>
+      <div class="en">
+        <h3>Disclaimer</h3>
+        <p>This site participates in the Stripchat affiliate program (StripCash). The operator may receive referral compensation based on registrations or activity that occur through this site.</p>
+        <p>Cast information, streaming status, and viewer counts shown here are retrieved in real time from official data provided by Stripchat, but their accuracy and timeliness are not guaranteed. Please confirm actual streaming status and pricing on the official Stripchat site.</p>
+        <p>This site bears no responsibility for the content, services, or transactions of external sites it links to (such as Stripchat). Use of external sites is governed by each site's own terms and privacy policy.</p>
+        <p>The operator accepts no liability for any damages arising from the use of this site.</p>
+        <p>This site is intended for adults aged 18 and over. Use by minors is not permitted.</p>
+      </div>
+    </div>
+
+    <!-- プライバシーポリシー -->
+    <div class="info-page" data-page="privacy" hidden>
+      <div class="ja">
+        <h3>プライバシーポリシー</h3>
+        <p>当サイト「ライブナビ」は、利用者のプライバシーを尊重し、以下の方針で個人情報・利用情報を取り扱います。</p>
+        <p><b>1. アクセス解析ツールについて</b><br>当サイトは、サイトの利用状況を把握するため、Googleが提供するアクセス解析ツール「Google アナリティクス」を使用しています。これはCookieを利用して、利用者の情報を収集します。収集されるデータは匿名であり、個人を特定するものではありません。この機能は、お使いのブラウザの設定でCookieを無効にすることで、収集を拒否できます。Googleのポリシーについては、Googleアナリティクス利用規約およびGoogleプライバシーポリシーをご確認ください。</p>
+        <p><b>2. Cookieの使用について</b><br>当サイトでは、利用者の利便性向上（言語設定やお気に入りの保存など）および前述のアクセス解析のために、Cookieおよびブラウザのローカルストレージを使用しています。これらに保存される情報は、利用者のブラウザ内に留まり、個人を特定する情報は含まれません。</p>
+        <p><b>3. アフィリエイトプログラムについて</b><br>当サイトは、Stripchatのアフィリエイトプログラム（StripCash）に参加しています。当サイトのリンクを経由して外部サイトへ移動した場合、計測のためのパラメータが付与されることがあります。</p>
+        <p><b>4. 個人情報の取得について</b><br>当サイトでは、お問い合わせをいただいた場合を除き、氏名・住所・電話番号などの個人情報を直接取得することはありません。</p>
+        <p><b>5. お問い合わせ</b><br>本ポリシーに関するお問い合わせは、下記までご連絡ください。<br>lunalive.affiliate@gmail.com</p>
+        <p><b>6. 本ポリシーの変更</b><br>当サイトは、必要に応じて本プライバシーポリシーを変更することがあります。変更後の内容は、当サイトに掲載した時点から効力を生じるものとします。</p>
+      </div>
+      <div class="en">
+        <h3>Privacy Policy</h3>
+        <p>LIVE Navi respects the privacy of its users and handles personal and usage information according to the following policy.</p>
+        <p><b>1. Access analytics</b><br>This site uses Google Analytics, provided by Google, to understand how the site is used. It uses cookies to collect user information. The data collected is anonymous and does not identify individuals. You can refuse this collection by disabling cookies in your browser settings. For Google's policies, please see the Google Analytics Terms of Service and the Google Privacy Policy.</p>
+        <p><b>2. Use of cookies</b><br>This site uses cookies and browser local storage to improve usability (such as saving your language setting and favorites) and for the analytics described above. The information stored stays within your browser and contains nothing that identifies you personally.</p>
+        <p><b>3. Affiliate program</b><br>This site participates in the Stripchat affiliate program (StripCash). When you move to an external site via a link here, tracking parameters may be added.</p>
+        <p><b>4. Collection of personal information</b><br>Except when you contact us, this site does not directly collect personal information such as your name, address, or phone number.</p>
+        <p><b>5. Contact</b><br>For inquiries about this policy, please contact: lunalive.affiliate@gmail.com</p>
+        <p><b>6. Changes to this policy</b><br>This site may revise this privacy policy as needed. Revised terms take effect once posted on this site.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
 
 <script>
 /* ===== 多言語（日本語 / English）===== */
@@ -1584,7 +1679,41 @@ async function loadFavorites(){
   root.appendChild(block);
 }
 
+// ===== 情報モーダル（このサイトについて／免責事項／プライバシーポリシー）=====
+function setupInfoModal(){
+  const modal=document.getElementById("infoModal");
+  if(!modal) return;
+  function openModal(page){
+    modal.querySelectorAll(".info-page").forEach(function(p){
+      p.hidden = (p.getAttribute("data-page")!==page);
+    });
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden","false");
+    const box=modal.querySelector(".info-box"); if(box) box.scrollTop=0;
+  }
+  function closeModal(){
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden","true");
+  }
+  // フッターのリンク（data-modal）で開く
+  document.querySelectorAll("[data-modal]").forEach(function(a){
+    a.addEventListener("click", function(ev){
+      ev.preventDefault();
+      openModal(a.getAttribute("data-modal"));
+    });
+  });
+  // ×ボタン・背景クリックで閉じる
+  modal.querySelectorAll("[data-close]").forEach(function(el){
+    el.addEventListener("click", closeModal);
+  });
+  // Escキーで閉じる
+  document.addEventListener("keydown", function(ev){
+    if(ev.key==="Escape") closeModal();
+  });
+}
+
 // 起動
+setupInfoModal();
 wireAffButtons();
 loadLive();
 loadPicks();
